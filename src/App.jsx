@@ -4,7 +4,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 export default function App(){
-    const {users, isLoading}=useUsers();
+    const {users, isLoading, hasError, refetch}=useUsers();
 
     return (
         <div style={{padding: 40}}>
@@ -14,11 +14,19 @@ export default function App(){
             {isLoading ? (
                 <p><Loader /></p>
             ) : (
-                <ul>
-                    {users.map((user)=>(
-                        <li key={user.id}>{user.name}</li>
-                    ))}
-                </ul>
+                <>
+                    <ul>
+                        {users.map((user)=>(
+                            <li key={user.id}>{user.name}</li>
+                        ))}
+                    </ul>
+
+                    {(hasError || users.length === 0) && (
+                        <button onClick={refetch} type="button">
+                            Retry
+                        </button>
+                    )}
+                </>
             )}
             
 
